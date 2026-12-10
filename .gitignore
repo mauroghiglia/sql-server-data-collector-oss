@@ -1,0 +1,15 @@
+# Local configuration and sensitive output
+.env
+.env.*
+*.local.json
+*.csv
+*.zip
+*.log
+*.bak
+*.pfx
+*.pem
+*.key
+/output/
+/artifacts/
+/runs/
+/secrets/
