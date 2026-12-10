@@ -13,3 +13,5 @@
 /artifacts/
 /runs/
 /secrets/
+
+/tests/reports/
