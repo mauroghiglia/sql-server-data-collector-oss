@@ -7,7 +7,11 @@ permissions:
   contents: read
 jobs:
   powershell:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -21,6 +25,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: powershell-test-reports
+          name: powershell-test-reports-${{ matrix.os }}
           path: tests/reports/
           if-no-files-found: warn
