@@ -1,0 +1,26 @@
+name: Collector tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  powershell:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install test dependencies
+        shell: pwsh
+        run: ./tests/Install-TestDependencies.ps1
+      - name: Run offline tests
+        shell: pwsh
+        run: ./tests/Run-Tests.ps1 -Suite All
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: powershell-test-reports
+          path: tests/reports/
+          if-no-files-found: warn
