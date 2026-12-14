@@ -1,0 +1,83 @@
+name: PowerShell compatibility
+# Require explicit reviewed pins from the caller. No implicit latest or EOL fallback.
+on:
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+      linux_sha256:
+        type: string
+        required: true
+      windows_sha256:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    name: PowerShell ${{ inputs.version }} (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PIN: ${{ inputs.version }}
+      EXPECTED_SHA256: ${{ matrix.os == 'windows-latest' && inputs.windows_sha256 || inputs.linux_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the official archive and runtime
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pin = $env:PIN
+          if ($pin -cnotmatch '\A7\.6\.(0|[1-9][0-9]*)\z' -or
+              $env:EXPECTED_SHA256 -notmatch '\A[0-9a-fA-F]{64}\z') {
+            throw 'Invalid compatibility pin.'
+          }
+          $asset = if ($IsWindows) { "PowerShell-$pin-win-x64.zip" } else { "powershell-$pin-linux-x64.tar.gz" }
+          $uri = "https://github.com/PowerShell/PowerShell/releases/download/v$pin/$asset"
+          $archive = Join-Path $env:RUNNER_TEMP $asset
+          $runtime = Join-Path $env:RUNNER_TEMP "pwsh-$pin"
+          Invoke-WebRequest -Uri $uri -OutFile $archive
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $env:EXPECTED_SHA256) {
+            throw 'PowerShell archive SHA-256 mismatch.'
+          }
+          $null = New-Item -ItemType Directory -Path $runtime
+          if ($IsWindows) {
+            Expand-Archive -LiteralPath $archive -DestinationPath $runtime
+            $exe = Join-Path $runtime 'pwsh.exe'
+          } else {
+            tar -xzf $archive -C $runtime
+            if ($LASTEXITCODE -ne 0) { throw 'PowerShell extraction failed.' }
+            $exe = Join-Path $runtime 'pwsh'
+          }
+          $actual = & $exe -NoProfile -NonInteractive -NoLogo -Command '$PSVersionTable.PSVersion.ToString()'
+          if ($LASTEXITCODE -ne 0 -or $actual -isnot [string] -or $actual -cne $pin) {
+            throw 'PowerShell runtime version mismatch.'
+          }
+          Write-Host "Verified PowerShell $actual on $($PSVersionTable.OS)"
+          "COMPAT_PWSH=$exe" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Install pinned test dependencies
+        shell: pwsh
+        run: |
+          & $env:COMPAT_PWSH -NoProfile -NonInteractive -File ./tests/Install-TestDependencies.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run static analysis and all offline tests
+        shell: pwsh
+        run: |
+          & $env:COMPAT_PWSH -NoProfile -NonInteractive -File ./tests/Run-Tests.ps1 -Suite All
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Upload compatibility reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: powershell-test-reports-${{ matrix.os }}-${{ inputs.version }}
+          path: |
+            tests/reports/unit.xml
+            tests/reports/analysis.json
+          if-no-files-found: error

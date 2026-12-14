@@ -15,6 +15,16 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify hosted PowerShell
+        shell: pwsh
+        run: |
+          $actual = $PSVersionTable.PSVersion
+          Write-Host "PowerShell $actual on $($PSVersionTable.OS)"
+          if ($actual -lt [version]'7.6' -or $actual.PreReleaseLabel) {
+            throw 'The offline suite requires a stable PowerShell 7.6 or later.'
+          }
       - name: Install test dependencies
         shell: pwsh
         run: ./tests/Install-TestDependencies.ps1
@@ -26,5 +36,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: powershell-test-reports-${{ matrix.os }}
-          path: tests/reports/
-          if-no-files-found: warn
+          path: |
+            tests/reports/unit.xml
+            tests/reports/analysis.json
+          if-no-files-found: error
+
+  powershell-76:
+    uses: ./.github/workflows/powershell-compatibility.yml
+    with:
+      version: '7.6.11'
+      linux_sha256: '8c0150127a24e1d2058b725d205fde9c64217934f9ff7bb1b5e14ccc68a2d798'
+      windows_sha256: '6be9b24d7675e053209e4c7a388f01524d95c8eb083523b45ee40523d91a463a'

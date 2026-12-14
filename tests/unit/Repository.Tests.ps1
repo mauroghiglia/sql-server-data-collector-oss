@@ -20,7 +20,8 @@ Describe 'PowerShell syntax' {
     It 'Parses every PowerShell source and test file without errors' {
         $root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
         $scripts = @(Get-ChildItem -Path $root -Recurse -File -Include '*.ps1','*.psm1','*.psd1')
-        $scripts.Count | Should -BeGreaterThan 0
+        Join-Path $root 'src/powershell/modules/Configuration.psm1' | Should -Exist
+        (Get-ChildItem (Join-Path $root 'src/powershell') -Recurse -File -Include '*.ps1','*.psm1').Count | Should -BeGreaterThan 0
         foreach ($script in $scripts) {
             $tokens = $null
             $parseErrors = $null

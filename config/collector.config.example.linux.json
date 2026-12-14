@@ -1,0 +1,29 @@
+{
+  "configuration_version": "0.3.0",
+  "profile": "health_snapshot",
+  "connection": {
+    "server": "sql.example.invalid",
+    "authentication": "windows",
+    "trust_server_certificate": false,
+    "connection_timeout_seconds": 15
+  },
+  "scope": {
+    "allow_instance_wide_collection": false,
+    "all_visible_user_databases": false,
+    "authorized_databases": []
+  },
+  "execution": {
+    "command_timeout_seconds": 60
+  },
+  "output": {
+    "directory": "/var/local/collector/evidence"
+  },
+  "collection": {
+    "include_instance_identifiers": false,
+    "history_days": 90,
+    "include_server_services": false,
+    "include_server_configuration": false,
+    "include_system_information": false,
+    "max_rows": 10000
+  }
+}

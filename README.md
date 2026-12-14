@@ -2,13 +2,19 @@
 
 An open-source toolkit for collecting Microsoft SQL Server health and security assessment metadata.
 
-**Status: Pre-alpha — documentation and design only. Not ready for production use.**
+**Status: Pre-alpha — offline configuration validation is implemented. Not ready for production use.**
 
 Maintained by Application Engineering SRL.
 
 ## Purpose
 
 Enable database administrators to inspect and execute a transparent collector locally and retain control over the resulting data package. Collection is separate from commercial assessment, scoring and reporting services.
+
+## Configuration Foundation
+
+PowerShell 7.6 LTS is the minimum runtime. Use a vendor-supported stable release to [inspect a synthetic configuration](docs/configuration.md). The [0.3.0 schema](schemas/configuration/collector.config.0.3.0.schema.json) and PowerShell module validate input and report configured scope. Both examples deny collection. No SQL connection, collection or export is implemented. Execution is blocked pending secure storage preparation.
+
+See the [offline tests](tests/README.md), [approved decisions](docs/configuration-decisions.md) and [migration assessment](docs/configuration-migration-assessment.md).
 
 ## Design commitments
 
