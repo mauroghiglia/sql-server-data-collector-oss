@@ -1,0 +1,19 @@
+{
+  "profile": "database-inventory-alpha",
+  "registry_version": "0.1.0",
+  "package_contract": "oss-collector-alpha/0.1.0",
+  "modules": [
+    {
+      "module_id": "alpha.preflight",
+      "order": 0,
+      "dependencies": [],
+      "result": { "ordinal": 0, "dataset_id": "alpha_preflight" }
+    },
+    {
+      "module_id": "alpha.database_inventory",
+      "order": 1,
+      "dependencies": ["alpha.preflight"],
+      "result": { "ordinal": 0, "dataset_id": "alpha_database_inventory" }
+    }
+  ]
+}
