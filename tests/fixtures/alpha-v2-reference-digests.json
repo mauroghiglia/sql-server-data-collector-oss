@@ -1,0 +1,42 @@
+{
+  "0.1.0": {
+    "COMPLETED": {
+      "alpha_preflight.jsonl": "ea0cb6bfcb238ac5f4eb3f2b212a5cef5f6161ab09a522acb8e7a89aa69f7ac6",
+      "alpha_database_inventory.jsonl": "159b68b0b714ccc9cdc2e3c5ecc2ea0066cf3a70d3b92936de7114ddfebf1282",
+      "manifest.json": "d81808267db77242611be63631c619897c9b04b3b020d64be7db6131f1cc5e39",
+      "checksums.sha256": "08bbcabe826c522ba6b5b800767285940b2b44fc3c92a6f6480d6056f30f1a69"
+    },
+    "PARTIAL": {
+      "alpha_preflight.jsonl": "ea0cb6bfcb238ac5f4eb3f2b212a5cef5f6161ab09a522acb8e7a89aa69f7ac6",
+      "alpha_database_inventory.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest.json": "c8302ad99e0623426271f6a21ddbd2891deff7e6ef5bf4fca518c4f7e1791685",
+      "checksums.sha256": "93e76578933855008cf4fdcdfa9286b31135d6a372ad2b78c72f8b40c2bebd15"
+    },
+    "FAILED": {
+      "alpha_preflight.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "alpha_database_inventory.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest.json": "5a5ab00b67998b02fccf865349febe8b72518df89c8ef27cefc0526ae4dfc4ce",
+      "checksums.sha256": "ad9bb2669b9f81f8f1d2f6ae641087b4f9178b1e254c85845344416e248442cc"
+    }
+  },
+  "0.2.0": {
+    "COMPLETED": {
+      "alpha_preflight.jsonl": "c60653bf371114c33b70a4a907266107e01b299147706e4bde1be73d30986f79",
+      "alpha_database_inventory.jsonl": "b9031678e3b2612869ea3508386787e055eedae7c240cde5d8bb180bad10e462",
+      "manifest.json": "e779158c2dcdb1e2b3e847dfbe348f08475a79f604f5fc16d369169add4eed74",
+      "checksums.sha256": "5ff8c80e97ba1b7f1349bb01efdc5c152449a73772700d380d5e781ee529d41b"
+    },
+    "PARTIAL": {
+      "alpha_preflight.jsonl": "c60653bf371114c33b70a4a907266107e01b299147706e4bde1be73d30986f79",
+      "alpha_database_inventory.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest.json": "2996ede15766409dfb22aa2ef2572e6d29176da1e976b0ec478ac32231d5acdd",
+      "checksums.sha256": "496ca3b931cb7e5c2a6c0619f6b57138bb2d14e714630658c1ae1eeeb63347bf"
+    },
+    "FAILED": {
+      "alpha_preflight.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "alpha_database_inventory.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest.json": "8e0380eb305fa7226be74899e46e41d34435bc707d021d97e2bc7c25b7c34419",
+      "checksums.sha256": "eb68fb5cd94b30258199691416f103d826a142cf0942ec25ef6dbfb0c742b8d4"
+    }
+  }
+}
