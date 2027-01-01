@@ -1,0 +1,483 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "package_contract",
+    "profile",
+    "registry_version",
+    "run_id",
+    "started_at_utc",
+    "finished_at_utc",
+    "authorized_target_count",
+    "status",
+    "modules",
+    "files"
+  ],
+  "properties": {
+    "package_contract": {
+      "const": "oss-collector-alpha/0.2.0"
+    },
+    "profile": {
+      "const": "database-inventory-alpha"
+    },
+    "registry_version": {
+      "const": "0.2.0"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "started_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "finished_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "authorized_target_count": {
+      "const": 1
+    },
+    "status": {
+      "enum": [
+        "COMPLETED",
+        "PARTIAL",
+        "FAILED"
+      ]
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "module_id",
+            "status",
+            "reason",
+            "accepted_rows",
+            "started_at_utc",
+            "finished_at_utc"
+          ],
+          "properties": {
+            "module_id": {
+              "const": "alpha.preflight"
+            },
+            "status": {
+              "enum": [
+                "SUCCESS",
+                "FAILED",
+                "NOT_RUN"
+              ]
+            },
+            "reason": {
+              "enum": [
+                null,
+                "NOT_SCHEDULED",
+                "DEADLINE",
+                "TIMEOUT",
+                "DENIED",
+                "UNAVAILABLE",
+                "ERROR",
+                "INVALID_RESPONSE",
+                "INVALID_CARDINALITY",
+                "UNSUPPORTED",
+                "INVALID_PAYLOAD"
+              ]
+            },
+            "accepted_rows": {
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "started_at_utc": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "Z$"
+                }
+              ]
+            },
+            "finished_at_utc": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "Z$"
+                }
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "SUCCESS"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "reason": {
+                    "const": null
+                  },
+                  "accepted_rows": {
+                    "const": 1
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  },
+                  "accepted_rows": {
+                    "const": 0
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "NOT_RUN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "reason": {
+                    "const": "NOT_SCHEDULED"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "reason": {
+                    "not": {
+                      "const": "NOT_SCHEDULED"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "NOT_RUN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "started_at_utc": {
+                    "const": null
+                  },
+                  "finished_at_utc": {
+                    "const": null
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "started_at_utc": {
+                    "type": "string"
+                  },
+                  "finished_at_utc": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "module_id",
+            "status",
+            "reason",
+            "accepted_rows",
+            "started_at_utc",
+            "finished_at_utc"
+          ],
+          "properties": {
+            "module_id": {
+              "const": "alpha.database_inventory"
+            },
+            "status": {
+              "enum": [
+                "SUCCESS",
+                "FAILED",
+                "NOT_RUN"
+              ]
+            },
+            "reason": {
+              "enum": [
+                null,
+                "NOT_SCHEDULED",
+                "DEADLINE",
+                "TIMEOUT",
+                "DENIED",
+                "UNAVAILABLE",
+                "ERROR",
+                "INVALID_RESPONSE",
+                "INVALID_CARDINALITY",
+                "UNSUPPORTED",
+                "INVALID_PAYLOAD"
+              ]
+            },
+            "accepted_rows": {
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "started_at_utc": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "Z$"
+                }
+              ]
+            },
+            "finished_at_utc": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "Z$"
+                }
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "SUCCESS"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "reason": {
+                    "const": null
+                  },
+                  "accepted_rows": {
+                    "const": 1
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  },
+                  "accepted_rows": {
+                    "const": 0
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "NOT_RUN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "reason": {
+                    "const": "NOT_SCHEDULED"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "reason": {
+                    "not": {
+                      "const": "NOT_SCHEDULED"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "NOT_RUN"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "started_at_utc": {
+                    "const": null
+                  },
+                  "finished_at_utc": {
+                    "const": null
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "started_at_utc": {
+                    "type": "string"
+                  },
+                  "finished_at_utc": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "items": false
+    },
+    "files": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "const": "alpha_preflight.jsonl"
+        },
+        {
+          "const": "alpha_database_inventory.jsonl"
+        },
+        {
+          "const": "manifest.json"
+        },
+        {
+          "const": "checksums.sha256"
+        }
+      ],
+      "items": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "COMPLETED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "modules": {
+            "prefixItems": [
+              {
+                "properties": {
+                  "status": {
+                    "const": "SUCCESS"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "status": {
+                    "const": "SUCCESS"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "PARTIAL"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "modules": {
+            "prefixItems": [
+              {
+                "properties": {
+                  "status": {
+                    "const": "SUCCESS"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "status": {
+                    "const": "FAILED"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "FAILED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "modules": {
+            "prefixItems": [
+              {
+                "properties": {
+                  "status": {
+                    "const": "FAILED"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "status": {
+                    "const": "NOT_RUN"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

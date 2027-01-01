@@ -1,0 +1,15 @@
+{
+  "profile": "database-inventory-alpha",
+  "contract": "oss-collector-alpha/0.2.0",
+  "preflight": [
+    ["binding_id", "Int32"], ["binding_name", "String"],
+    ["snapshot_source_id", "NullableInt32"], ["is_distributor", "Boolean"],
+    ["database_state", "Byte"], ["engine_major_text", "String"],
+    ["engine_edition", "Int32"], ["edition_id", "Int64"], ["build_text", "String"]
+  ],
+  "inventory": [
+    ["binding_id", "Int32"], ["binding_name", "String"],
+    ["snapshot_source_id", "NullableInt32"], ["is_distributor", "Boolean"],
+    ["database_state", "Byte"], ["compatibility_level", "Byte"], ["is_read_only", "Boolean"]
+  ]
+}

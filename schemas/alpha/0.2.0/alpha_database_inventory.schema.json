@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "dataset_id",
+    "schema_version",
+    "collected_at_utc",
+    "data"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "dataset_id": {
+      "const": "alpha_database_inventory"
+    },
+    "schema_version": {
+      "const": "0.2.0"
+    },
+    "collected_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "compatibility_level",
+        "is_read_only"
+      ],
+      "properties": {
+        "compatibility_level": {
+          "type": "integer",
+          "enum": [
+            100,
+            110,
+            120,
+            130,
+            140,
+            150,
+            160,
+            170
+          ]
+        },
+        "is_read_only": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
